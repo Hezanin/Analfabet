@@ -1,4 +1,4 @@
-/* Color themes: "cacat" (the default) and "programac". Their colors are in
+/* Color themes. Their names are in the menu in index.html and their colors in
    css/themes.css. index.html applies the saved theme before the first paint. */
 
 import { all } from './dom.js';

@@ -16,6 +16,7 @@ css/
   controls.css        buttons, menus, on-screen keyboard
   dialogs.css         puzzle list, finish message
   programac.css       extra details of the "programac" theme
+  candy.css           glossy look of "acadele", "cofetărie" and "jeleuri"
 js/
   puzzles.js          every puzzle: grid and clues
   puzzle.js           turns a grid into numbered words
@@ -37,6 +38,13 @@ js/
 Add an entry anywhere in the list in `js/puzzles.js`. The top of that file
 explains the format. Never change the `id` of a puzzle people have played: their
 saved letters are found by it.
+
+## Adding a theme
+
+1. Copy one of the theme blocks in `css/themes.css` and change its name and colors.
+2. Add a button with that name to `skin-menu` in `index.html`.
+
+To get the glossy candy look, also add the name at the top of `css/candy.css`.
 
 ## Trying it on your computer
 

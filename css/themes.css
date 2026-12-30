@@ -1,7 +1,8 @@
 /* Colors, corners and fonts of each theme.
 
-   "cacat" is the default. "programac" replaces these variables; its few extra
-   details are in programac.css. */
+   "cacat" is the default. The other themes replace its variables. Details that
+   go beyond variables are in programac.css, and in candy.css for "acadele",
+   "cofetarie" and "jeleuri". */
 
 :root {
   color-scheme: light dark;
@@ -83,6 +84,148 @@
   --radius: 4px;
   --text-font: "JetBrains Mono", Consolas, Menlo, monospace;
   --title-font: "JetBrains Mono", Consolas, Menlo, monospace;
+}
+
+/* The candy themes. They share these extra variables, used by candy.css:
+
+   backdrop     the picture behind the page
+   tray         what the squares sit on
+   shine, edge  the light top and dark bottom of every glossy piece
+   candy-1..4   colors of the black squares */
+
+/* Night purple with muted candies */
+:root[data-skin=acadele] {
+  color-scheme: dark;
+
+  --page: #231530;
+  --page-ink: #f3e3f0;
+  --panel: #4b3163;
+  --panel-ink: #f6eaf5;
+  --panel-line: #6b4b87;
+
+  --word: #e9b9cf;
+  --word-ink: #3a1836;
+  --accent: #bd4277;
+  --accent-ink: #fff;
+
+  --wrong: #a30f26;
+  --right: #0a5f35;
+  --right-on-accent: #d2ffdf;
+
+  --square: #d9cbe3;
+  --square-ink: #33203f;
+  --eye: #fff;
+  --pupil: #2a1a3a;
+
+  --shape: #dc94b6;
+  --started: #e9b9cf;
+  --started-ink: #3a1836;
+  --started-shape: #a83a68;
+  --solved: #2f7d68;
+  --solved-ink: #fff;
+  --solved-shape: #d8f5ea;
+
+  --backdrop: radial-gradient(90% 60% at 50% 0, #4a2c63, transparent 70%), #231530;
+  --tray: #3a2450;
+  --shine: #ffffff40;
+  --edge: #0000002e;
+  --word-edge: #c48aa8;
+  --accent-edge: #8d2c57;
+  --candy-1: #c2577f;
+  --candy-2: #c98a45;
+  --candy-3: #5a9a86;
+  --candy-4: #6b7fc0;
+}
+
+/* Dusty pink stripes, cream and chocolate */
+:root[data-skin=cofetarie] {
+  color-scheme: light;
+
+  --page: #c3929a;
+  --page-ink: #3b1f1c;
+  --panel: #f1e2d3;
+  --panel-ink: #42251f;
+  --panel-line: #dcc3b0;
+
+  --word: #f0c987;
+  --word-ink: #42251f;
+  --accent: #6b3a2e;
+  --accent-ink: #fff3e4;
+
+  --wrong: #b0172b;
+  --right: #1d6538;
+  --right-on-accent: #a9e6b4;
+
+  --square: #f4e8db;
+  --square-ink: #42251f;
+  --eye: #fff;
+  --pupil: #2d1511;
+
+  --shape: #a24d5b;
+  --started: #f0c987;
+  --started-ink: #42251f;
+  --started-shape: #8f4a22;
+  --solved: #4b7552;
+  --solved-ink: #fff;
+  --solved-shape: #f4e8db;
+
+  --backdrop: repeating-linear-gradient(115deg, #c3929a 0 46px, #bc8992 46px 92px);
+  --tray: #7a4a3c;
+  --shine: #ffffff80;
+  --edge: #42251f26;
+  --word-edge: #c99c55;
+  --accent-edge: #43211a;
+  --candy-1: #5c3126;
+  --candy-2: #a24d5b;
+  --candy-3: #6f8f72;
+  --candy-4: #a8713a;
+}
+
+/* Deep teal with jellies */
+:root[data-skin=jeleuri] {
+  color-scheme: dark;
+
+  --page: #1f3d44;
+  --page-ink: #e8f1ea;
+  --panel: #35595f;
+  --panel-ink: #eef6f0;
+  --panel-line: #4f777d;
+
+  --word: #f0b49a;
+  --word-ink: #3a221b;
+  --accent: #b84f3c;
+  --accent-ink: #fff;
+
+  --wrong: #a5142a;
+  --right: #12603a;
+  --right-on-accent: #d2ffdf;
+
+  --square: #dfe8dc;
+  --square-ink: #1f3336;
+  --eye: #fff;
+  --pupil: #1b2d31;
+
+  --shape: #9fc7c4;
+  --started: #f0b49a;
+  --started-ink: #3a221b;
+  --started-shape: #b04632;
+  --solved: #93cf8e;
+  --solved-ink: #16301a;
+  --solved-shape: #2c6134;
+
+  --backdrop:
+    radial-gradient(60% 40% at 15% 10%, #3b6a6b, transparent 70%),
+    radial-gradient(60% 50% at 90% 90%, #4a4470, transparent 70%),
+    #1f3d44;
+  --tray: #294b52;
+  --shine: #ffffff55;
+  --edge: #00000026;
+  --word-edge: #c98469;
+  --accent-edge: #87372a;
+  --candy-1: #d0644f;
+  --candy-2: #d9a441;
+  --candy-3: #7a68b0;
+  --candy-4: #5f9f63;
 }
 
 /* A light or dark choice made by the site around the game, if there is one */

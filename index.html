@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Analfabet</title>
-  <meta name="claude:search" content="Analfabet is a crossword game in Romanian: 32 medium puzzles, each in its own shape, such as a heart, a cat, a boot, a rabbit and a bell, with no timer. Some answers are regional words (regionalisme) from Moldova, Ardeal, Banat, Oltenia, Maramureș and other parts of Romania. Three levels: easy adds the first letter to each clue, hard has trickier clues. A clue shows only for the row or column the player clicks. The player types letters, checks the grid as often as they like (right letters turn green, wrong ones red, until the next click on the grid), reveals a letter or a word, and picks another puzzle. Two color themes: a vermilion page with white squares, and a dark code-editor look in a monospace font. Black squares have eyes that follow the cursor. Also: rebus, careu, cuvinte încrucișate, integramă.">
+  <meta name="claude:search" content="Analfabet is a crossword game in Romanian: 32 medium puzzles, each in its own shape, such as a heart, a cat, a boot, a rabbit and a bell, with no timer. Some answers are regional words (regionalisme) from Moldova, Ardeal, Banat, Oltenia, Maramureș and other parts of Romania. Three levels: easy adds the first letter to each clue, hard has trickier clues. A clue shows only for the row or column the player clicks. The player types letters, checks the grid as often as they like (right letters turn green, wrong ones red, until the next click on the grid), reveals a letter or a word, and picks another puzzle. Five color themes: a vermilion page with white squares, a dark code-editor look, and three candy looks with glossy round squares in night purple, dusty pink and deep teal. Black squares have eyes that follow the cursor. Also: rebus, careu, cuvinte încrucișate, integramă.">
 
   <!-- Apply the saved theme before the page is painted, so it never flashes in the wrong colors. -->
   <script>
     try {
       const saved = localStorage.getItem('analfabet-tema');
-      if (saved === 'programac' || saved === 'kewl') document.documentElement.dataset.skin = 'programac';
+      if (saved && saved !== 'cacat') {
+        document.documentElement.dataset.skin = saved === 'kewl' ? 'programac' : saved;
+      }
     } catch (error) {}
   </script>
 
@@ -21,6 +23,7 @@
   <link rel="stylesheet" href="css/controls.css">
   <link rel="stylesheet" href="css/dialogs.css">
   <link rel="stylesheet" href="css/programac.css">
+  <link rel="stylesheet" href="css/candy.css">
 
   <script type="module" src="js/main.js"></script>
 </head>
@@ -59,6 +62,9 @@
         <div id="skin-menu" class="menu" role="menu" aria-label="Temă" hidden>
           <button role="menuitemradio" data-skin-name="cacat">cacat</button>
           <button role="menuitemradio" data-skin-name="programac">programac</button>
+          <button role="menuitemradio" data-skin-name="acadele">acadele</button>
+          <button role="menuitemradio" data-skin-name="cofetarie">cofetărie</button>
+          <button role="menuitemradio" data-skin-name="jeleuri">jeleuri</button>
         </div>
       </div>
     </section>
