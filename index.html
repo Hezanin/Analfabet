@@ -772,17 +772,20 @@ dialog p { margin: 0 0 18px; }
 <!-- ========================================================================
      PUZZLES
 
+     id      permanent name of the puzzle, used to find the player's saved
+             letters. Unique, and never changed once players have the puzzle.
      grid    one string per row: a letter, # for a black square, . for a spot
              outside the shape. Letters have no diacritics.
      clues   ANSWER: ['medium clue', 'hard clue']
              The easy clue is the medium one plus the first letter.
 
-     Add new puzzles at the end of the list: players' saved letters are
-     matched to puzzles by position.
+     Puzzles can be added, moved or removed anywhere in the list. If a puzzle
+     gets a completely new grid, give it a new id too.
      ======================================================================== -->
 <script>
 window.PUZZLES = [
   {
+    id: 'inima',
     name: 'Inimă',
     grid: [
       '.ARE.MIC.',
@@ -819,6 +822,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'litera-a',
     name: 'Litera A',
     grid: [
       '..MAI..',
@@ -851,6 +855,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'casa',
     name: 'Casă',
     grid: [
       '..DIN..',
@@ -880,6 +885,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'pisica',
     name: 'Pisică',
     grid: [
       'A.......A',
@@ -913,6 +919,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'octogon',
     name: 'Octogon',
     grid: [
       '..TOT..',
@@ -942,6 +949,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'brad',
     name: 'Brad',
     grid: [
       '...CUM...',
@@ -969,6 +977,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'covrig',
     name: 'Covrig',
     grid: [
       '..ACORD..',
@@ -1002,6 +1011,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'cana',
     name: 'Cană',
     grid: [
       'ATUNCI...',
@@ -1031,6 +1041,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'zigzag',
     name: 'Zigzag',
     grid: [
       'RAMAS...',
@@ -1059,6 +1070,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'coroana',
     name: 'Coroană',
     grid: [
       'I...T...D',
@@ -1090,6 +1102,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'fantoma',
     name: 'Fantomă',
     grid: [
       '..CUM..',
@@ -1120,6 +1133,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'plus',
     name: 'Plus',
     grid: [
       '...CUM...',
@@ -1158,6 +1172,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'lalea',
     name: 'Lalea',
     grid: [
       'J..C..H',
@@ -1185,6 +1200,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'palarie',
     name: 'Pălărie',
     grid: [
       '...L#S...',
@@ -1208,6 +1224,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'iepure',
     name: 'Iepure',
     grid: [
       '.C...P.',
@@ -1232,6 +1249,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'stea',
     name: 'Stea',
     grid: [
       '....D....',
@@ -1257,6 +1275,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'cactus',
     name: 'Cactus',
     grid: [
       '..B#L..',
@@ -1284,6 +1303,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'cupa',
     name: 'Cupă',
     grid: [
       'REST#COLB',
@@ -1314,6 +1334,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'clopot',
     name: 'Clopot',
     grid: [
       '...UNT...',
@@ -1341,6 +1362,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'peste',
     name: 'Pește',
     grid: [
       '..CAMP..F',
@@ -1364,6 +1386,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'robot',
     name: 'Robot',
     grid: [
       '...C...',
@@ -1393,6 +1416,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'mosor',
     name: 'Mosor',
     grid: [
       'BOACANA',
@@ -1418,6 +1442,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'racheta',
     name: 'Rachetă',
     grid: [
       '...S...',
@@ -1443,6 +1468,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'sageata',
     name: 'Săgeată',
     grid: [
       '....C....',
@@ -1468,6 +1494,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'fereastra',
     name: 'Fereastră',
     grid: [
       'TANDURA',
@@ -1489,6 +1516,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'umbrela',
     name: 'Umbrelă',
     grid: [
       '..TUHAL..',
@@ -1516,6 +1544,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'potcoava',
     name: 'Potcoavă',
     grid: [
       '.HORINCA.',
@@ -1542,6 +1571,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'ciuperca',
     name: 'Ciupercă',
     grid: [
       '..DARAB..',
@@ -1574,6 +1604,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'barca',
     name: 'Barcă',
     grid: [
       '...COT...',
@@ -1605,6 +1636,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'ulcior',
     name: 'Ulcior',
     grid: [
       '.GLOD...',
@@ -1636,6 +1668,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'cizma',
     name: 'Cizmă',
     grid: [
       'T#P....',
@@ -1661,6 +1694,7 @@ window.PUZZLES = [
   },
 
   {
+    id: 'biserica',
     name: 'Biserică',
     grid: [
       '.P......',
@@ -1703,7 +1737,8 @@ window.PUZZLES = [
      Helpers and constants
      ------------------------------------------------------------------------ */
 
-  const SAVE_KEY = 'analfabet-v2';
+  const SAVE_KEY = 'analfabet-v3';
+  const OLD_SAVE_KEY = 'analfabet-v2';
   const SKIN_KEY = 'analfabet-tema';
   const ACROSS = 0;
   const DOWN = 1;
@@ -1717,13 +1752,13 @@ window.PUZZLES = [
   /* ------------------------------------------------------------------------
      Puzzles: turn each grid into numbered words
 
-     A puzzle becomes { name, width, height, squares, words, numbers }.
+     A puzzle becomes { id, name, width, height, squares, words, numbers }.
      squares   all rows joined into one string; a square is known by its index
      words     [{ direction, number, squares, clues: [easy, medium, hard] }]
      numbers   { square index: number shown in its corner }
      ------------------------------------------------------------------------ */
 
-  function readPuzzle({ name, grid, clues }) {
+  function readPuzzle({ id, name, grid, clues }) {
     const height = grid.length;
     const width = grid[0].length;
     const squares = grid.join('');
@@ -1766,7 +1801,7 @@ window.PUZZLES = [
       }
     }
 
-    return { name, width, height, squares, words, numbers };
+    return { id, name, width, height, squares, words, numbers };
   }
 
   const PUZZLES = window.PUZZLES.map(readPuzzle);
@@ -1802,45 +1837,82 @@ window.PUZZLES = [
 
   /* ------------------------------------------------------------------------
      Saving and loading
-     The saved format uses short names (at, lvl, g, f, bad, ok, rev). Keep them:
-     players already have progress stored this way.
+
+     Saved as { current: id, level, puzzles: { id: progress } }. Progress is
+     found by puzzle id, so the order of the list does not matter.
      ------------------------------------------------------------------------ */
 
   const toSaved = () => ({
-    at: state.current,
-    lvl: state.level,
-    g: state.progress.map(({ letters, wrong, right, revealed, won }) => ({
-      f: letters,
-      bad: wrong,
-      ok: right,
-      rev: revealed,
-      won,
-    })),
+    current: puzzle().id,
+    level: state.level,
+    puzzles: Object.fromEntries(PUZZLES.map(({ id }, index) => [id, state.progress[index]])),
   });
 
   function fromSaved(saved) {
-    if (!saved || !Array.isArray(saved.g)) return;
+    if (!saved?.puzzles) return;
 
-    state.level = [EASY, MEDIUM, HARD].includes(saved.lvl) ? saved.lvl : MEDIUM;
-    state.current = saved.at >= 0 && saved.at < PUZZLES.length ? saved.at | 0 : 0;
+    state.level = [EASY, MEDIUM, HARD].includes(saved.level) ? saved.level : MEDIUM;
+    state.current = Math.max(0, PUZZLES.findIndex(({ id }) => id === saved.current));
 
-    PUZZLES.forEach(({ squares }, index) => {
-      const old = saved.g[index];
-      if (!old || !Array.isArray(old.f) || old.f.length !== squares.length) return;
+    PUZZLES.forEach(({ id, squares }, index) => {
+      const old = saved.puzzles[id];
+      if (!old || !Array.isArray(old.letters) || old.letters.length !== squares.length) return;
 
       state.progress[index] = {
-        letters: old.f.map((char, i) => (isLetter(squares[i]) && /^[A-Z]$/.test(char) ? char : '')),
-        wrong: old.bad || [],
-        right: old.ok || [],
-        revealed: old.rev || [],
+        letters: old.letters.map((char, i) => (isLetter(squares[i]) && /^[A-Z]$/.test(char) ? char : '')),
+        wrong: old.wrong || [],
+        right: old.right || [],
+        revealed: old.revealed || [],
         won: !!old.won,
       };
     });
   }
 
-  function save() {
+  /* Before puzzles had ids, progress was saved as a list in this order.
+     Used only to bring those saves over. Do not change it. */
+  const ORDER_BEFORE_IDS = [
+    'inima', 'litera-a', 'casa', 'pisica', 'octogon', 'brad',
+    'covrig', 'cana', 'zigzag', 'coroana', 'fantoma', 'plus',
+    'lalea', 'palarie', 'iepure', 'stea', 'cactus', 'cupa',
+    'clopot', 'peste', 'robot', 'mosor', 'racheta', 'sageata',
+    'fereastra', 'umbrela', 'potcoava', 'ciuperca', 'barca', 'ulcior',
+    'cizma', 'biserica',
+  ];
+
+  function fromOldFormat(saved) {
+    if (!Array.isArray(saved?.g)) return saved;
+
+    const puzzles = {};
+    saved.g.forEach((old, position) => {
+      const id = ORDER_BEFORE_IDS[position];
+      if (!id || !old) return;
+      puzzles[id] = {
+        letters: old.f,
+        wrong: old.bad,
+        right: old.ok,
+        revealed: old.rev,
+        won: old.won,
+      };
+    });
+    return { current: ORDER_BEFORE_IDS[saved.at], level: saved.lvl, puzzles };
+  }
+
+  function readStorage() {
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify(toSaved()));
+      const text = localStorage.getItem(SAVE_KEY) || localStorage.getItem(OLD_SAVE_KEY);
+      return fromOldFormat(JSON.parse(text));
+    } catch (error) {
+      return null;
+    }
+  }
+
+  /* Progress on puzzles this page does not know is kept as it is. They may come
+     from a newer version of the game that is open in another tab. */
+  function save() {
+    const saved = toSaved();
+    saved.puzzles = { ...readStorage()?.puzzles, ...saved.puzzles };
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(saved));
     } catch (error) {}
   }
 
@@ -2400,10 +2472,8 @@ window.PUZZLES = [
      ------------------------------------------------------------------------ */
 
   function start(snapshot) {
-    try {
-      fromSaved(JSON.parse(localStorage.getItem(SAVE_KEY)));
-    } catch (error) {}
-    if (snapshot?.S) fromSaved(snapshot.S);
+    fromSaved(readStorage());
+    fromSaved(fromOldFormat(snapshot?.S));
     openPuzzle(state.current);
   }
 
