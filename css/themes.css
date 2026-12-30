@@ -1,8 +1,8 @@
 /* Colors, corners and fonts of each theme.
 
    "cacat" is the default. The other themes replace its variables. Details that
-   go beyond variables are in programac.css, and in candy.css for "acadele",
-   "cofetarie" and "jeleuri". */
+   go beyond variables are in programac.css, hoarda.css, cenusa.css and cuburi.css,
+   and in candy.css for "acadele", "cofetarie" and "jeleuri". */
 
 :root {
   color-scheme: light dark;
@@ -226,6 +226,139 @@
   --candy-2: #d9a441;
   --candy-3: #7a68b0;
   --candy-4: #5f9f63;
+}
+
+/* Dark fantasy: stone, iron and gold. The last variables are used by hoarda.css. */
+:root[data-skin=hoarda] {
+  color-scheme: dark;
+
+  --page: #17110e;
+  --page-ink: #f0dcae;
+  --panel: #2b221d;
+  --panel-ink: #f0dcae;
+  --panel-line: #57452f;
+
+  --word: #7d2a1e;
+  --word-ink: #ffe9bd;
+  --accent: #cf9029;
+  --accent-ink: #241505;
+
+  --wrong: #ff9a82;
+  --right: #93e57c;
+  --right-on-accent: #0a3d18;
+
+  --square: #453a32;
+  --square-ink: #f3e3bd;
+  --black: #080505;
+  --grid-line: #14100d;
+  --pupil: #1a0503;
+
+  --shape: #a39b90;
+  --started: #2566a8;
+  --started-ink: #fff;
+  --started-shape: #a9d4ff;
+  --solved: #7d3bb3;
+  --solved-ink: #fff;
+  --solved-shape: #e6c4ff;
+
+  --radius: 5px;
+  --text-font: Alegreya, Georgia, serif;
+  --title-font: Almendra, Georgia, serif;
+
+  --title: #f2c65a;
+  --gold: #b98a3c;
+  --gold-dark: #5d4119;
+  --iron: linear-gradient(#3d312a, #241c18);
+  --backdrop:
+    radial-gradient(70% 45% at 50% 0, #6b1a1199, transparent 75%),
+    radial-gradient(50% 35% at 100% 100%, #5a2a0f66, transparent 75%),
+    repeating-linear-gradient(90deg, transparent 0 118px, #00000040 118px 120px),
+    repeating-linear-gradient(#1d1613 0 58px, #120d0b 58px 60px);
+}
+
+/* Ash and embers. The last variables are used by cenusa.css.
+   --costumes is how many characters the black squares can be. */
+:root[data-skin=cenusa] {
+  color-scheme: dark;
+
+  --page: #0e0e10;
+  --page-ink: #cdc6b6;
+  --panel: #17171a;
+  --panel-ink: #cdc6b6;
+  --panel-line: #3b3934;
+
+  --word: #573c2b;
+  --word-ink: #f3e4c8;
+  --accent: #e07a2c;
+  --accent-ink: #1a0b03;
+
+  --wrong: #ff8f85;
+  --right: #a5d597;
+  --right-on-accent: #0c3a14;
+
+  --square: #25252a;
+  --square-ink: #e6dfcf;
+  --black: #070708;
+  --grid-line: #4a463d;
+
+  --shape: #77736a;
+  --started: #8a3d15;
+  --started-ink: #ffd9b0;
+  --started-shape: #ff9f55;
+  --solved: #b99650;
+  --solved-ink: #1d1509;
+  --solved-shape: #4a3512;
+
+  --radius: 2px;
+  --text-font: "EB Garamond", Georgia, serif;
+  --title-font: Cinzel, Georgia, serif;
+
+  --title: #d9cba6;
+  --costumes: 6;
+  --gold: #a08a5b;
+  --backdrop: radial-gradient(80% 50% at 50% 0, #34363c, transparent), #0e0e10;
+}
+
+/* Blocks and pixels, in daylight. The last variables are used by cuburi.css. */
+:root[data-skin=cuburi] {
+  color-scheme: light;
+
+  --page: #8cc2f3;
+  --page-ink: #1d1a17;
+  --panel: #c6c6c6;
+  --panel-ink: #1d1a17;
+  --panel-line: #a3a3a3;
+
+  --word: #f0dc94;
+  --word-ink: #1d1a17;
+  --accent: #3fd3cb;
+  --accent-ink: #0d2b2a;
+
+  --wrong: #ab1212;
+  --right: #1a5e14;
+  --right-on-accent: #0c4a10;
+
+  --square: #d6d6d6;
+  --square-ink: #1d1a17;
+  --black: #3a3a3a;
+  --grid-line: #1d1a17;
+  --eye: #fff;
+  --pupil: #201a18;
+
+  --shape: #4c4c4c;
+  --started: #f2c53d;
+  --started-ink: #2b1a08;
+  --started-shape: #7d4c0a;
+  --solved: #2f8f4a;
+  --solved-ink: #fff;
+  --solved-shape: #c9ffd6;
+
+  --radius: 0px;
+  --text-font: "Jersey 10", "Courier New", monospace;
+  --title-font: "Press Start 2P", "Courier New", monospace;
+
+  --costumes: 7;
+  --ink: #1d1a17;
 }
 
 /* A light or dark choice made by the site around the game, if there is one */

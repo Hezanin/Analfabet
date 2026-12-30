@@ -1,0 +1,192 @@
+/* The dark fantasy look of the "hoarda" theme: iron and gold, a parchment clue
+   and eyes that glow in the dark. Its colors are in themes.css. */
+
+[data-skin=hoarda] {
+  body {
+    min-height: 100vh;
+    background: var(--backdrop);
+    font-size: 18px;
+  }
+
+  h1,
+  dialog h2 {
+    color: var(--title);
+    font-weight: 700;
+  }
+
+  h1 { text-shadow: 0 2px 0 #4a1008, 0 0 18px #c2371f; }
+
+
+  /* Buttons are iron plates with a gold rim */
+
+  #open-picker,
+  #toolbar > button,
+  #keyboard button,
+  .dialog-buttons button {
+    border-radius: var(--radius);
+    background: var(--iron);
+    color: var(--panel-ink);
+    box-shadow:
+      inset 0 0 0 1px var(--gold),
+      inset 0 0 0 3px #1a1310,
+      inset 0 5px 6px -3px #ffffff30;
+  }
+
+  #toolbar > #check,
+  .dialog-buttons .primary {
+    background: linear-gradient(#a3271a, #5c0f0a);
+    color: #ffd873;
+  }
+
+  #keyboard button:active { background: var(--word); }
+
+
+  /* Menus and dialogs have a double gold frame */
+
+  .menu,
+  dialog {
+    background: linear-gradient(#332822, #1f1815);
+    box-shadow:
+      0 0 0 1px var(--gold-dark),
+      0 0 0 3px var(--gold),
+      0 0 0 4px #120d0b,
+      0 14px 34px #000c;
+  }
+
+  dialog { border-radius: 6px; }
+
+
+  /* The clue is a quest on parchment */
+
+  #clue {
+    position: relative;
+    padding-inline: 46px;
+    background: radial-gradient(120% 140% at 50% 40%, #e6cf9b 40%, #b98f55);
+    color: #33200c;
+    font-weight: 700;
+    box-shadow:
+      0 0 0 1px var(--gold-dark),
+      0 0 0 3px var(--gold),
+      0 0 0 4px #1a1310;
+  }
+
+  #clue::before {
+    content: "!" / "";
+    position: absolute;
+    top: 50%;
+    left: 18px;
+    color: #f5b91f;
+    font: 700 36px/1 var(--title-font);
+    -webkit-text-stroke: 1px #5b3205;
+    transform: translateY(-50%);
+  }
+
+
+  /* Letter squares are slots in a bag */
+
+  #grid {
+    --rim: 0 0 0 1px #7b633d, 0 0 0 4px var(--grid-line);
+
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .square,
+  .black {
+    border-radius: 4px;
+    box-shadow: var(--rim);
+  }
+
+  .square {
+    background: linear-gradient(135deg, #2d2621, var(--square));
+    box-shadow: inset 0 2px 5px #000a, var(--rim);
+  }
+
+  .square .number { font-size: max(11px, calc(16cqw / var(--columns))); }
+
+  .square.in-word { background: linear-gradient(135deg, #58180f, var(--word)); }
+
+  .square.selected {
+    z-index: 1;
+    background: radial-gradient(#f6cc62, var(--accent));
+    box-shadow: var(--rim), 0 0 16px 4px #e0a83a80;
+  }
+
+
+  /* Something watches from the black squares, with red, green or amber eyes */
+
+  .black {
+    --eye: #ff4a26;
+
+    gap: 12%;
+    background: radial-gradient(circle at 50% 55%, #2a1712, var(--black) 75%);
+  }
+
+  .black:nth-child(3n + 2 of .black) { --eye: #7de03a; }
+  .black:nth-child(3n of .black) { --eye: #ffb020; }
+
+  .eye {
+    width: 25%;
+    aspect-ratio: 1.25;
+    border-radius: 10% 100% 30% 100%;
+    background: radial-gradient(#fff3c0, var(--eye) 60%);
+    box-shadow: 0 0 9px 2px var(--eye);
+  }
+
+  .eye + .eye { border-radius: 100% 10% 100% 30%; }
+
+  .eye::after {
+    width: 22%;
+    height: 86%;
+    aspect-ratio: auto;
+  }
+
+  .solved .eye {
+    height: 9%;
+    aspect-ratio: auto;
+  }
+
+
+  /* Puzzle cards have the colors of common, rare and epic items */
+
+  #puzzle-list button {
+    border-color: #6b6259;
+    background: linear-gradient(135deg, #251e1a, #3a302a);
+  }
+
+  #puzzle-list .started {
+    border-color: #4aa3ff;
+    background: radial-gradient(var(--started), #123a66);
+  }
+
+  #puzzle-list .solved {
+    border-color: #c06bff;
+    background: radial-gradient(var(--solved), #43186a);
+  }
+
+  #puzzle-list .current {
+    border-color: var(--title);
+    box-shadow: 0 0 0 2px var(--title), 0 0 14px #e0a83a90;
+  }
+
+
+  @media (max-width: 460px) {
+    #toolbar > button {
+      padding-inline: 4px;
+      font-size: 16px;
+    }
+
+    .square .number {
+      top: 2px;
+      left: 3px;
+      font-size: 10px;
+    }
+
+    .square.revealed::before {
+      top: 3px;
+      right: 3px;
+      width: 5px;
+      height: 5px;
+    }
+  }
+}

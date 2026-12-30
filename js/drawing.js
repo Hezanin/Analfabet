@@ -2,6 +2,7 @@
 
 import { all, byId } from './dom.js';
 import { DOWN } from './puzzle.js';
+import { dealCostumes } from './skins.js';
 import { PUZZLES, firstLetterSquare, progress, puzzle, selectedWord, selection, state } from './state.js';
 
 /* Status line under the grid, with an optional button (used for "undo"). */
@@ -25,6 +26,7 @@ export function build() {
   grid.style.setProperty('--columns', width);
   grid.style.setProperty('--rows', height);
   grid.innerHTML = [...squares].map(squareHtml).join('');
+  dealCostumes();
 
   byId('open-picker').innerHTML =
     `<span class="puzzle-name">${name}: </span>${state.current + 1} din ${PUZZLES.length}`;

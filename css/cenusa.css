@@ -1,0 +1,316 @@
+/* The dark look of the "cenusa" theme: ash, thin gold lines, knights with embers
+   for eyes and sparks that rise from a fire. Its colors are in themes.css. */
+
+[data-skin=cenusa] {
+  body {
+    min-height: 100vh;
+    background: var(--backdrop);
+    background-attachment: fixed;
+    font-size: 18px;
+  }
+
+  h1,
+  dialog h2 {
+    color: var(--title);
+    font-weight: 500;
+  }
+
+  h1 {
+    font-size: clamp(25px, 5.2vw, 38px);
+    letter-spacing: .1em;
+    text-shadow: 0 0 22px #d9cba655;
+  }
+
+  /* The flipped letter would have its spacing on the wrong side */
+  h1 .flipped {
+    margin-right: .1em;
+    letter-spacing: 0;
+  }
+
+  dialog h2 {
+    font-size: 26px;
+    letter-spacing: .06em;
+  }
+
+
+  /* Buttons, menus and dialogs have thin gold lines */
+
+  #open-picker,
+  #toolbar > button,
+  #keyboard button,
+  .dialog-buttons button {
+    border-radius: var(--radius);
+    background: linear-gradient(#232327, #141416);
+    color: var(--panel-ink);
+    box-shadow: inset 0 0 0 1px #5d5646;
+  }
+
+  #toolbar > #check,
+  .dialog-buttons .primary {
+    background: radial-gradient(90% 130% at 50% 120%, #a8481a, #35170b);
+    color: #ffdcae;
+    box-shadow: inset 0 0 0 1px #c87a3a;
+  }
+
+  #keyboard button:active { background: var(--word); }
+
+  .menu,
+  dialog {
+    border-radius: var(--radius);
+    background: linear-gradient(#1c1c20, #111113);
+    box-shadow:
+      0 0 0 1px var(--gold),
+      0 0 0 4px #0b0b0c,
+      0 0 0 5px #4c4433,
+      0 16px 40px #000;
+  }
+
+
+  /* The clue fades out at both ends, between two gold lines */
+
+  #clue {
+    --line: linear-gradient(90deg, transparent, var(--gold), transparent);
+
+    border-radius: 0;
+    background:
+      var(--line) top / 100% 1px no-repeat,
+      var(--line) bottom / 100% 1px no-repeat,
+      linear-gradient(90deg, transparent, #000000b0 18% 82%, transparent);
+    color: #ece2cb;
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  #message {
+    color: #f0786b;
+    font: 600 19px/1.4 var(--title-font);
+    letter-spacing: .08em;
+  }
+
+  .solved ~ #message { color: var(--title); }
+
+
+  /* Letter squares */
+
+  #grid {
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .square,
+  .black {
+    box-shadow: 0 0 0 1px var(--grid-line), 0 0 0 2px #000;
+  }
+
+  .square {
+    background: linear-gradient(150deg, #2c2c31, #1e1e22);
+    font-size: calc(54cqw / var(--columns));
+    font-weight: 600;
+  }
+
+  .square .letter { transform: translateY(.06em); }
+  .square .number { font-weight: 500; }
+
+  .square.in-word { background: linear-gradient(150deg, var(--word), #3f2c20); }
+
+  .square.selected {
+    z-index: 1;
+    background: radial-gradient(circle at 50% 75%, #ffc06a, var(--accent) 70%);
+    box-shadow: 0 0 0 1px #ffcf8f, 0 0 22px 6px #e8742a99;
+  }
+
+
+  /* Black squares are knights. drawing.js deals the costumes at random. The eyes
+     are placed over each drawing: --eye-x is the left one, the right one mirrors it. */
+
+  .black {
+    position: relative;
+    background: var(--knight) center / contain, radial-gradient(#1f1f23, var(--black));
+  }
+
+  .black[data-costume="1"] { --knight: url(../images/cavaleri/cruciat.svg); --eye-x: 38%; --eye-y: 48%; }
+  .black[data-costume="2"] { --knight: url(../images/cavaleri/ascutit.svg); --eye-x: 38%; --eye-y: 50%; }
+  .black[data-costume="3"] { --knight: url(../images/cavaleri/coarne.svg); --eye-x: 39%; --eye-y: 54%; }
+  .black[data-costume="4"] { --knight: url(../images/cavaleri/penaj.svg); --eye-x: 39.5%; --eye-y: 49%; }
+  .black[data-costume="5"] { --knight: url(../images/cavaleri/rege.svg); --eye-x: 39%; --eye-y: 53%; }
+  .black[data-costume="6"] { --knight: url(../images/cavaleri/pelerin.svg); --eye-x: 41%; --eye-y: 47%; }
+
+  .eye {
+    position: absolute;
+    top: var(--eye-y);
+    left: var(--eye-x);
+    width: 16%;
+    overflow: visible;
+    background: none;
+    translate: -50% -50%;
+  }
+
+  .eye + .eye { left: calc(100% - var(--eye-x)); }
+
+  .eye::after {
+    width: 100%;
+    background: radial-gradient(closest-side, #fff0c4, #ffb45e 30%, #ff7a2299 55%, transparent);
+    transform: translate(calc(var(--look-x, 0%) * .4), calc(var(--look-y, 0%) * .2));
+  }
+
+  .solved .eye {
+    width: 10%;
+    height: 4%;
+    background: #ffd08a;
+    box-shadow: 0 0 6px 1px #ff7a22;
+  }
+
+
+  /* Puzzle cards: ash, then embers, then gold */
+
+  #puzzle-list button {
+    background: linear-gradient(#212125, #161618);
+    font-weight: 600;
+  }
+
+  #puzzle-list .started {
+    border-color: #b0581f;
+    background: radial-gradient(90% 80% at 50% 110%, var(--started), #36190d);
+  }
+
+  #puzzle-list .solved {
+    border-color: #f0dba4;
+    background: linear-gradient(#dcc387, var(--solved));
+  }
+
+  #puzzle-list .current {
+    border-color: #ffb066;
+    box-shadow: 0 0 0 1px #ffb066, 0 0 16px #e8742a99;
+  }
+
+
+  /* The finish message is a dark band across the whole screen */
+
+  #win {
+    width: 100vw;
+    max-width: 100vw;
+    padding-block: 56px 48px;
+    background: linear-gradient(transparent, #000000e8 22% 78%, transparent);
+    box-shadow: none;
+    text-align: center;
+  }
+
+  #win::backdrop { background: #00000066; }
+
+  #win h2 {
+    color: #e9cf8c;
+    font-size: clamp(25px, 4.4vw, 54px);
+    letter-spacing: .1em;
+    text-shadow: 0 0 26px #e0a040b0;
+  }
+
+  #win .dialog-buttons {
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+
+  /* The fire behind the page: its light, near sparks, far sparks, and a dark veil
+     over the top, so the sparks burn out on their way up */
+
+  &::before,
+  body::before,
+  body::after,
+  &::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  &::before { background: radial-gradient(75% 42% at 50% 104%, #c4581f99, #5c240d55 50%, transparent); }
+
+  /* A layer of sparks is one tile taller than the screen and moves up by exactly
+     one tile, so the loop has no visible seam */
+  body::before,
+  body::after {
+    bottom: calc(-1 * var(--tile));
+    background: var(--sparks);
+    background-size: 100% var(--tile);
+  }
+
+  body::before {
+    --tile: 760px;
+    --spark: #ffc27a 35%, #ff7a2266 60%, transparent;
+    --sparks:
+      radial-gradient(3px 4px at 9% 60px, var(--spark)),
+      radial-gradient(2.5px 3.5px at 70% 130px, var(--spark)),
+      radial-gradient(2.5px 3px at 31% 250px, var(--spark)),
+      radial-gradient(3px 4px at 96% 300px, var(--spark)),
+      radial-gradient(3px 4px at 4% 390px, var(--spark)),
+      radial-gradient(3px 4px at 52% 420px, var(--spark)),
+      radial-gradient(3.5px 4.5px at 88% 560px, var(--spark)),
+      radial-gradient(2.5px 3px at 20% 640px, var(--spark));
+  }
+
+  body::after {
+    --tile: 540px;
+    --spark: #ffa75a 50%, transparent;
+    --sparks:
+      radial-gradient(1.8px 2.2px at 93% 40px, var(--spark)),
+      radial-gradient(1.6px 2px at 15% 90px, var(--spark)),
+      radial-gradient(1.8px 2.2px at 61% 210px, var(--spark)),
+      radial-gradient(1.6px 2px at 6% 300px, var(--spark)),
+      radial-gradient(1.6px 2px at 79% 370px, var(--spark)),
+      radial-gradient(1.6px 2px at 98% 450px, var(--spark)),
+      radial-gradient(1.6px 2px at 38% 480px, var(--spark));
+
+    opacity: .75;
+  }
+
+  &::after {
+    background: var(--backdrop);
+    mask: linear-gradient(#000 12%, transparent 72%);
+  }
+
+  /* Only transform and opacity move, which is light on phone batteries */
+  @media (prefers-reduced-motion: no-preference) {
+    &::before { animation: fire-flicker 5s ease-in-out infinite; }
+    body::before { animation: sparks-rise 15s linear infinite, sparks-sway 6s ease-in-out infinite alternate; }
+    body::after { animation: sparks-rise 21s linear infinite, sparks-sway 8s ease-in-out infinite alternate-reverse; }
+  }
+
+
+  @media (max-width: 460px) {
+    #toolbar > button {
+      padding-inline: 4px;
+      font-size: 16px;
+    }
+
+    .square .number {
+      top: 2px;
+      left: 3px;
+      font-size: 10px;
+    }
+
+    .square.revealed::before {
+      top: 3px;
+      right: 3px;
+      width: 5px;
+      height: 5px;
+    }
+  }
+}
+
+@keyframes sparks-rise {
+  to { transform: translateY(calc(-1 * var(--tile))); }
+}
+
+@keyframes sparks-sway {
+  from { translate: -14px; }
+  to { translate: 14px; }
+}
+
+@keyframes fire-flicker {
+  0%, 100% { opacity: .75; }
+  18% { opacity: 1; }
+  31% { opacity: .82; }
+  52% { opacity: .95; }
+  74% { opacity: .7; }
+}

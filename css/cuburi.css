@@ -1,0 +1,254 @@
+/* The blocky look of the "cuburi" theme: pixel textures, stone buttons, and
+   animals and monsters in the black squares. Its colors are in themes.css. */
+
+[data-skin=cuburi] {
+  /* A raised block and a sunken slot, with hard pixel edges */
+  --raised: inset 3px 3px 0 #ffffff73, inset -3px -3px 0 #00000059, 0 0 0 2px var(--ink);
+  --sunken: inset 3px 3px 0 #00000047, inset -3px -3px 0 #ffffff80, 0 0 0 1px var(--ink);
+
+  body {
+    min-height: 100vh;
+    padding-bottom: 80px;
+    background: linear-gradient(#6fb0ee, #bfe0fb 75%) fixed;
+    font-size: 22px;
+    line-height: 1.2;
+    font-synthesis: none;
+  }
+
+  /* The title is a picture: letters of grass and earth */
+  h1 {
+    width: clamp(180px, 55vw, 288px);
+    aspect-ratio: 72 / 12;
+    background: url(../images/cuburi/titlu.svg) 0 0 / 100% 100%;
+    image-rendering: pixelated;
+  }
+
+  h1 span { display: none; }
+
+  /* The font of the grid letters has no "ș" and "ț" */
+  dialog h2 {
+    font-family: var(--text-font);
+    font-size: 40px;
+  }
+
+
+  /* Buttons, menus and dialogs are blocks */
+
+  #open-picker,
+  #toolbar > button,
+  #keyboard button,
+  .dialog-buttons button {
+    border-radius: 0;
+    background: #a9a9a9;
+    color: var(--panel-ink);
+    box-shadow: var(--raised);
+  }
+
+  #keyboard button { font-size: 25px; }
+
+  #toolbar > #check,
+  .dialog-buttons .primary {
+    background: #3f7d2c;
+    color: #fff;
+    text-shadow: 2px 2px 0 #1c3d12;
+  }
+
+  #toolbar > button:active:not(:disabled),
+  #keyboard button:active { box-shadow: var(--sunken); }
+
+  .menu,
+  dialog {
+    border-radius: 0;
+    box-shadow: var(--raised), 0 10px 0 2px #0003;
+  }
+
+
+  /* The clue is a wooden sign */
+
+  #clue {
+    border-radius: 0;
+    background:
+      linear-gradient(90deg, transparent, #d2a869 14% 86%, transparent),
+      url(../images/cuburi/scanduri.svg) 0 0 / 116px 58px;
+    image-rendering: pixelated;
+    color: #2b1a08;
+    font-size: 24px;
+    line-height: 1.05;
+    box-shadow: inset 3px 3px 0 #e8c68c, inset -3px -3px 0 #7a5629, 0 0 0 2px #3f2a10;
+  }
+
+
+  /* Messages look like lines in a chat window */
+  #message:not(:empty) {
+    justify-self: center;
+    width: fit-content;
+    padding: 2px 12px;
+    background: #000000a8;
+    color: #fff;
+  }
+
+
+  /* Letter squares are slots */
+
+  #grid {
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .square,
+  .black { box-shadow: var(--sunken); }
+
+  .square.selected {
+    z-index: 1;
+    box-shadow: inset 3px 3px 0 #ffffffa0, inset -3px -3px 0 #0000004d, 0 0 0 3px #fff, 0 0 0 5px var(--ink);
+  }
+
+  .square { font-size: calc(46cqw / var(--columns)); }
+  .square .letter { transform: translate(.05em, .22em); }
+
+  .square .number {
+    top: 5px;
+    left: 6px;
+    font-size: max(16px, calc(22cqw / var(--columns)));
+  }
+
+  .square.revealed::before {
+    top: 7px;
+    right: 7px;
+    border-radius: 0;
+  }
+
+
+  /* Black squares are animals and monsters. drawing.js deals the costumes at random.
+     --eye-x and --eye-y place the left eye over each drawing, the right one mirrors it. */
+
+  .black {
+    position: relative;
+    background: var(--face) center / 100% 100%;
+    image-rendering: pixelated;
+    box-shadow: 0 0 0 1px var(--ink);
+  }
+
+  .black[data-costume="1"] { --face: url(../images/cuburi/porc.svg); --eye-x: 21.875%; --eye-y: 40.625%; }
+  .black[data-costume="2"] { --face: url(../images/cuburi/oaie.svg); --eye-x: 31.25%; --eye-y: 46.875%; }
+  .black[data-costume="3"] { --face: url(../images/cuburi/vaca.svg); --eye-x: 21.875%; --eye-y: 46.875%; }
+  .black[data-costume="4"] { --face: url(../images/cuburi/zombi.svg); --eye-x: 28.125%; --eye-y: 46.875%; --eye: #f3e9a8; --pupil: #7a1a12; }
+  .black[data-costume="5"] { --face: url(../images/cuburi/gaina.svg); --eye-x: 15.625%; --eye-y: 40.625%; }
+  .black[data-costume="6"] { --face: url(../images/cuburi/vulpe.svg); --eye-x: 28.125%; --eye-y: 46.875%; }
+  .black[data-costume="7"] { --face: url(../images/cuburi/dovleac.svg); --eye-x: 28.125%; --eye-y: 43.75%; --eye: #2a1405; --pupil: #ffcf4a; }
+
+  .eye {
+    position: absolute;
+    top: var(--eye-y);
+    left: var(--eye-x);
+    width: 18.75%;
+    border-radius: 0;
+    translate: -50% -50%;
+  }
+
+  .eye + .eye { left: calc(100% - var(--eye-x)); }
+
+  .eye::after {
+    width: 60%;
+    border-radius: 0;
+    transform: translate(calc(var(--look-x, 0%) * .66), calc(var(--look-y, 0%) * .66));
+  }
+
+  .solved .eye {
+    height: 6.25%;
+    border-radius: 0;
+    background: #201a18;
+  }
+
+
+  /* Puzzle cards: stone, then gold, then emerald */
+
+  #puzzle-list button {
+    border: 0;
+    border-radius: 0;
+    background: #b4b4b4;
+    box-shadow: var(--raised);
+  }
+
+  #puzzle-list .started { background: var(--started); }
+  #puzzle-list .solved { background: var(--solved); }
+  #puzzle-list .current { box-shadow: var(--raised), 0 0 0 5px #fff; }
+
+
+  /* Behind the page: near and far clouds that drift to the right, over a strip of
+     grass and earth */
+
+  &::before,
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+    image-rendering: pixelated;
+  }
+
+  /* A layer of clouds is one tile wider than the screen and moves by exactly one
+     tile, so the loop has no visible seam */
+  &::before,
+  body::before {
+    inset: var(--top) 0 auto calc(-1 * var(--tile));
+    height: calc(var(--tile) * 30 / 96);
+    background: url(../images/cuburi/nori.svg) 0 0 / var(--tile) 100%;
+  }
+
+  &::before {
+    --tile: 480px;
+    --top: 230px;
+
+    opacity: .55;
+  }
+
+  body::before {
+    --tile: 768px;
+    --top: 0px;
+
+    opacity: .9;
+  }
+
+  body::after {
+    inset: auto 0 0;
+    height: 96px;
+    background:
+      url(../images/cuburi/iarba.svg) top left / 48px 48px repeat-x,
+      url(../images/cuburi/pamant.svg) 0 48px / 48px 48px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::before { animation: clouds-drift 40s linear infinite; }
+    body::before { animation: clouds-drift 32s linear infinite; }
+  }
+
+
+  @media (max-width: 460px) {
+    --raised: inset 2px 2px 0 #ffffff73, inset -2px -2px 0 #00000059, 0 0 0 1px var(--ink);
+    --sunken: inset 2px 2px 0 #00000047, inset -2px -2px 0 #ffffff80, 0 0 0 1px var(--ink);
+
+    #toolbar > button {
+      padding-inline: 4px;
+      font-size: 20px;
+    }
+
+    .square .number {
+      top: 3px;
+      left: 4px;
+      font-size: 13px;
+    }
+
+    .square.revealed::before {
+      top: 4px;
+      right: 4px;
+      width: 5px;
+      height: 5px;
+    }
+  }
+}
+
+@keyframes clouds-drift {
+  to { transform: translateX(var(--tile)); }
+}

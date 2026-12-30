@@ -17,6 +17,11 @@ css/
   dialogs.css         puzzle list, finish message
   programac.css       extra details of the "programac" theme
   candy.css           glossy look of "acadele", "cofetărie" and "jeleuri"
+  hoarda.css          extra details of the "hoardă" theme
+  cenusa.css          extra details of the "cenușă" theme
+  cuburi.css          extra details of the "cuburi" theme
+images/cavaleri/      the knights of the "cenușă" theme
+images/cuburi/        textures and animals of the "cuburi" theme
 js/
   puzzles.js          every puzzle: grid and clues
   puzzle.js           turns a grid into numbered words
@@ -45,6 +50,9 @@ saved letters are found by it.
 2. Add a button with that name to `skin-menu` in `index.html`.
 
 To get the glossy candy look, also add the name at the top of `css/candy.css`.
+
+To turn the black squares into characters, set `--costumes` to how many there are
+and draw each `.black[data-costume="…"]`, as `css/cuburi.css` does.
 
 ## Trying it on your computer
 

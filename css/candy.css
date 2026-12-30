@@ -1,6 +1,6 @@
 /* The glossy look shared by the candy themes: "acadele", "cofetarie" and
-   "jeleuri". Their colors are in themes.css. Loaded last, so it can override the
-   other files. */
+   "jeleuri". Their colors are in themes.css. Loaded after the shared files,
+   so it can override them. */
 
 :is([data-skin=acadele], [data-skin=cofetarie], [data-skin=jeleuri]) {
   --radius: 16px;
