@@ -1,0 +1,102 @@
+/* Details of the "programac" theme that go beyond the variables in themes.css.
+   Loaded last, so it can override the other files. */
+
+[data-skin=programac] {
+  /* Title: "> Analfabet" with a blinking cursor */
+  h1 { font-size: clamp(24px, 5vw, 38px); }
+  h1 .flipped { transform: none; }
+
+  h1::before {
+    content: "> ";
+    color: #4ec9b0;
+  }
+
+  h1::after {
+    content: "";
+    display: inline-block;
+    width: .5em;
+    height: .95em;
+    margin-left: .12em;
+    background: #dcdcaa;
+    vertical-align: -.12em;
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  #open-picker {
+    border-radius: 4px;
+    background: var(--panel);
+    color: #ce9178;
+    box-shadow: inset 0 0 0 1px var(--panel-line);
+  }
+
+  /* The clue looks like a code comment */
+  #clue {
+    background: var(--panel);
+    color: #8fc77b;
+    font-weight: 400;
+    text-align: left;
+    box-shadow: inset 0 0 0 1px var(--panel-line);
+  }
+
+  #clue::before { content: "// "; }
+
+  /* Thinner grid lines, square eyes */
+  #grid {
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .square,
+  .black {
+    box-shadow: 0 0 0 2px var(--grid-line);
+  }
+
+  .eye,
+  .eye::after {
+    border-radius: 0;
+  }
+
+  /* Actions look like function calls: Verifică() */
+  #check::after,
+  #help-menu button::after {
+    content: "()";
+  }
+
+  #toolbar > button {
+    font-size: 14px;
+    box-shadow: inset 0 0 0 1px var(--panel-line);
+  }
+
+  .menu { box-shadow: 0 0 0 1px #6b6b72, 0 10px 28px #0009; }
+  #keyboard button { box-shadow: inset 0 0 0 1px var(--panel-line); }
+
+  dialog {
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px var(--panel-line);
+  }
+
+  dialog h2 {
+    color: #569cd6;
+    font-size: 24px;
+  }
+
+  #puzzle-list button { font-size: 14px; }
+
+  @media (max-width: 460px) {
+    h1 { font-size: 22px; }
+    #check::after { content: none; }
+
+    #toolbar > button {
+      padding: 0;
+      font-size: 12.5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    h1::after { animation: none; }
+  }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}

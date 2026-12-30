@@ -1,0 +1,142 @@
+/* The crossword grid.
+
+   drawing.js sets --columns and --rows on the grid, and --look-x and --look-y
+   on each black square. */
+
+#grid {
+  --max-height: clamp(400px, calc(100vh - 230px), 640px);
+
+  display: grid;
+  grid-template: repeat(var(--rows), minmax(0, 1fr)) / repeat(var(--columns), minmax(0, 1fr));
+  gap: 3px;
+  width: min(100%, calc(var(--max-height) * var(--columns) / var(--rows)));
+  max-width: none;
+  aspect-ratio: var(--columns) / var(--rows);
+  padding: 3px;
+  container-type: inline-size;
+}
+
+@media (max-width: 679px) {
+  #grid { --max-height: max(270px, 44vh); }
+}
+
+.square,
+.black {
+  box-shadow: 0 0 0 3px var(--grid-line);
+}
+
+
+/* Letter squares */
+
+.square {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: var(--square);
+  color: var(--square-ink);
+  font: 700 calc(58cqw / var(--columns))/1 var(--title-font);
+}
+
+.square .letter { transform: translateY(.14em); }
+
+.square .number {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  font: 600 max(12px, calc(17cqw / var(--columns)))/1 var(--text-font);
+}
+
+.square.in-word {
+  background: var(--word);
+  color: var(--word-ink);
+}
+
+.square.selected {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.square:focus-visible {
+  outline: 3px solid var(--accent-ink);
+  outline-offset: -6px;
+}
+
+
+/* Letters after a check: right ones change color, wrong ones are crossed out */
+
+.square.right .letter { color: var(--right); }
+.square.right.selected .letter { color: var(--right-on-accent); }
+.square.wrong .letter { color: var(--wrong); }
+.square.wrong.selected .letter { color: var(--accent-ink); }
+
+.square.wrong::after {
+  --strike: var(--wrong);
+
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top right,
+    transparent 48.6%,
+    var(--strike) 48.7%,
+    var(--strike) 51.3%,
+    transparent 51.4%
+  );
+}
+
+.square.wrong.selected::after { --strike: var(--accent-ink); }
+
+
+/* Letters shown by the game are marked with a dot */
+
+.square.revealed::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+
+/* Black squares have eyes that follow the selected square */
+
+.black {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9%;
+  background: var(--black);
+}
+
+.eye {
+  display: grid;
+  place-items: center;
+  width: 27%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--eye);
+}
+
+.eye::after {
+  content: "";
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pupil);
+  transform: translate(var(--look-x, 0), var(--look-y, 0));
+  transition: transform .18s;
+}
+
+/* When the puzzle is solved, the eyes smile */
+.solved .eye {
+  height: 14%;
+  aspect-ratio: auto;
+  border-radius: 99px 99px 0 0;
+}
+
+.solved .eye::after { display: none; }

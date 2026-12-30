@@ -1,0 +1,82 @@
+/* Colors, corners and fonts of each theme.
+
+   "cacat" is the default. "programac" replaces these variables; its few extra
+   details are in programac.css. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Page */
+  --page: light-dark(#f4503a, #3b120c);
+  --page-ink: light-dark(#1b0d0a, #ffe9e4);
+  --panel: light-dark(#fff, #1d1110);
+  --panel-ink: light-dark(#1b1316, #f8ebe7);
+  --panel-line: light-dark(#e6dad8, #46302c);
+
+  /* Selected word and selected square */
+  --word: #ffd0c6;
+  --word-ink: #1b1316;
+  --accent: #2438d6;
+  --accent-ink: #fff;
+
+  /* Letters after a check */
+  --wrong: #d3122a;
+  --right: #08703a;
+  --right-on-accent: #8ff5b4;
+
+  /* Grid */
+  --square: #fff;
+  --square-ink: #1b1316;
+  --black: #1b1316;
+  --grid-line: #1b1316;
+  --eye: #fff;
+  --pupil: #1b1316;
+
+  /* Puzzle list */
+  --shape: #f4503a;
+  --solved: #1b1316;
+  --solved-ink: #fff;
+
+  /* Corners and fonts */
+  --radius: 12px;
+  --text-font: Figtree, system-ui, sans-serif;
+  --title-font: Grandstander, "Comic Sans MS", sans-serif;
+}
+
+:root[data-skin=programac] {
+  color-scheme: dark;
+
+  --page: #1e1e1e;
+  --page-ink: #d4d4d4;
+  --panel: #2a2a2c;
+  --panel-ink: #d4d4d4;
+  --panel-line: #4b4b4f;
+
+  --word: #264f78;
+  --word-ink: #fff;
+  --accent: #dcdcaa;
+  --accent-ink: #1e1e1e;
+
+  --wrong: #ff8f7a;
+  --right: #8fdc8b;
+  --right-on-accent: #0b5c1c;
+
+  --square: #2a2a2c;
+  --square-ink: #e6e6e6;
+  --black: #111;
+  --grid-line: #5a5a60;
+  --eye: #4ec9b0;
+  --pupil: #111;
+
+  --shape: #569cd6;
+  --solved: #16382f;
+  --solved-ink: #c9f2e6;
+
+  --radius: 4px;
+  --text-font: "JetBrains Mono", Consolas, Menlo, monospace;
+  --title-font: "JetBrains Mono", Consolas, Menlo, monospace;
+}
+
+/* A light or dark choice made by the site around the game, if there is one */
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }

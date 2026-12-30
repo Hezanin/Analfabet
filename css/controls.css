@@ -1,0 +1,128 @@
+/* The buttons under the grid, their pop-up menus and the on-screen keyboard. */
+
+/* Toolbar */
+
+#toolbar {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 679px) {
+  #toolbar { gap: 6px; }
+}
+
+#toolbar button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+#toolbar > button {
+  min-height: 46px;
+  padding: 4px 8px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--panel-ink);
+  font-weight: 600;
+}
+
+#toolbar > #check {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+/* The small arrow on buttons that open a menu */
+.menu-button::after {
+  content: "";
+  display: inline-block;
+  margin-left: .45em;
+  border: .28em solid transparent;
+  border-top: 0;
+  border-bottom-color: currentColor;
+  vertical-align: .18em;
+}
+
+.menu-button[aria-expanded=true] { outline: 3px solid var(--page-ink); }
+
+
+/* Pop-up menus */
+
+.menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  z-index: 3;
+  display: grid;
+  min-width: 190px;
+  padding: 6px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--panel-ink);
+  box-shadow: 0 0 0 2px var(--page-ink), 0 10px 28px #0006;
+}
+
+#help-menu { left: calc(25% + 2px); }
+#level-menu { right: calc(25% + 2px); }
+#skin-menu { right: 0; }
+
+.menu button {
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: calc(var(--radius) - 4px);
+  font-weight: 600;
+  text-align: left;
+}
+
+.menu button:hover:not(:disabled) { background: var(--panel-line); }
+
+.menu button[aria-checked=true] {
+  background: var(--word);
+  color: var(--word-ink);
+  font-weight: 700;
+}
+
+.menu button[aria-checked=true]::after {
+  content: "✓";
+  float: right;
+}
+
+
+/* On-screen keyboard, only on small screens and touch screens */
+
+#keyboard {
+  display: none;
+  gap: 6px;
+}
+
+@media (max-width: 679px), (pointer: coarse) {
+  #keyboard { display: grid; }
+}
+
+#keyboard .row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+#keyboard button {
+  flex: 1;
+  max-width: 44px;
+  height: 46px;
+  padding: 0;
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--panel-ink);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+#keyboard .erase {
+  flex: 1.6;
+  max-width: 70px;
+}
+
+#keyboard button:active {
+  background: var(--word);
+  color: var(--word-ink);
+}
