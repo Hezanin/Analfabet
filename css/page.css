@@ -92,9 +92,12 @@ h1 .flipped { transform: scaleX(-1); }
   max-width: 560px;
 }
 
+/* The clue has room for two lines and the message for one, even when they are
+   empty, so nothing below them moves when the text changes. */
+
 #clue {
   align-content: center;
-  min-height: 58px;
+  min-height: 66px;
   margin: 0;
   padding: 6px 14px;
   border-radius: var(--radius);
@@ -106,14 +109,20 @@ h1 .flipped { transform: scaleX(-1); }
 }
 
 #message {
-  min-height: 24px;
+  align-content: center;
+  min-height: 32px;
   margin: 0;
   font-weight: 700;
   text-align: center;
 }
 
 #message button {
-  padding: 4px 8px;
+  margin-block: -8px;
+  padding: 8px;
   font-weight: 700;
   text-decoration: underline;
+}
+
+@media (max-width: 380px) {
+  #clue { font-size: 15px; }
 }

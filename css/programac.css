@@ -85,6 +85,8 @@
   @media (max-width: 460px) {
     h1 { font-size: 22px; }
     #check::after { content: none; }
+    #clue { font-size: 14px; }
+    #message { font-size: 12px; }
 
     #toolbar > button {
       padding: 0;

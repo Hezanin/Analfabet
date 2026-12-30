@@ -229,6 +229,13 @@
     --raised: inset 2px 2px 0 #ffffff73, inset -2px -2px 0 #00000059, 0 0 0 1px var(--ink);
     --sunken: inset 2px 2px 0 #00000047, inset -2px -2px 0 #ffffff80, 0 0 0 1px var(--ink);
 
+    #clue {
+      padding-inline: 8px;
+      font-size: 21px;
+    }
+
+    #message { font-size: 20px; }
+
     #toolbar > button {
       padding-inline: 4px;
       font-size: 20px;
