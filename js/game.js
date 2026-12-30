@@ -3,8 +3,8 @@
 import { build, draw, say } from './drawing.js';
 import { ACROSS, DOWN, isLetter } from './puzzle.js';
 import {
-  emptyProgress, firstLetterSquare, isFull, otherDirection, progress, puzzle,
-  selectedWord, selection, state, typedSquares, wordAt, wrongSquares,
+  emptyProgress, firstLetterSquare, isEmpty, isFull, otherDirection, progress, puzzle,
+  selectedWord, selection, state, typedSquares, unfinishedWords, wordAt, wrongSquares,
 } from './state.js';
 import { save } from './storage.js';
 
@@ -100,6 +100,22 @@ function nextLetterSquare(stepX, stepY) {
   }
 }
 
+/* Goes to the next word that still has empty squares: all the rows, then all the
+   columns, then around again. */
+export function goToNextWord() {
+  const words = unfinishedWords();
+  if (!words.length) return;
+
+  const now = selectedWord();
+  const isAfterNow = word => word.direction > now.direction
+    || (word.direction === now.direction && word.number > now.number);
+  const next = (now && words.find(isAfterNow)) || words[0];
+
+  selection.square = next.squares.find(isEmpty);
+  selection.direction = next.direction;
+  draw();
+}
+
 
 /* Typing */
 
@@ -128,7 +144,6 @@ export function typeLetter(char) {
 function squareAfterTyping(wasFilled) {
   const { squares } = selectedWord();
   const rest = squares.slice(squares.indexOf(selection.square) + 1);
-  const isEmpty = square => !progress().letters[square];
 
   if (wasFilled || isFull()) return rest[0];
   return rest.find(isEmpty) ?? squares.find(isEmpty);

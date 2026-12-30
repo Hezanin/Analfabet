@@ -3,7 +3,7 @@
 import { setUpDialogs, showWin } from './dialogs.js';
 import { byId } from './dom.js';
 import {
-  check, clearCheckMarks, openPuzzle, revealLetter, revealWord,
+  check, clearCheckMarks, goToNextWord, openPuzzle, revealLetter, revealWord,
   selectOrTurn, setLevel, startOver, whenSolved,
 } from './game.js';
 import { setUpKeyboard } from './keyboard.js';
@@ -19,6 +19,7 @@ byId('grid').onclick = event => {
   if (square) selectOrTurn(Number(square.dataset.square));
 };
 
+byId('next-word').onclick = goToNextWord;
 byId('check').onclick = check;
 byId('reveal-letter').onclick = revealLetter;
 byId('reveal-word').onclick = revealWord;

@@ -39,6 +39,7 @@
   }
 
   #clue::before { content: "// "; }
+  #next-word { --arrow: #8fc77b; }
 
   /* Thinner grid lines, square eyes */
   #grid {
@@ -68,7 +69,11 @@
   }
 
   .menu { box-shadow: 0 0 0 1px #6b6b72, 0 10px 28px #0009; }
-  #keyboard button { box-shadow: inset 0 0 0 1px var(--panel-line); }
+
+  #keyboard button,
+  #next-word {
+    box-shadow: inset 0 0 0 1px var(--panel-line);
+  }
 
   dialog {
     border-radius: 6px;

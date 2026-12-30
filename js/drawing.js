@@ -3,7 +3,7 @@
 import { all, byId } from './dom.js';
 import { DOWN } from './puzzle.js';
 import { dealCostumes } from './skins.js';
-import { PUZZLES, firstLetterSquare, progress, puzzle, selectedWord, selection, state } from './state.js';
+import { PUZZLES, firstLetterSquare, isFull, progress, puzzle, selectedWord, selection, state } from './state.js';
 
 /* Status line under the grid, with an optional button (used for "undo"). */
 export function say(text, buttonText, onClick) {
@@ -58,6 +58,7 @@ export function draw() {
   });
 
   byId('clue').textContent = clueText(word);
+  byId('next-word').disabled = isFull();
   byId('check').disabled = won;
   byId('reveal-letter').disabled = won || !word;
   byId('reveal-word').disabled = won || !word;

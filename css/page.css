@@ -88,16 +88,23 @@ h1 .flipped { transform: scaleX(-1); }
 }
 
 #game > * {
+  grid-column: 1;
   width: 100%;
   max-width: 560px;
 }
+
+#clue { grid-row: 1; }
+#grid { grid-row: 2; }
+#message { grid-row: 3; }
+#keyboard { grid-row: 4; }
+#toolbar { grid-row: 5; }
 
 /* The clue has room for two lines and the message for one, even when they are
    empty, so nothing below them moves when the text changes. */
 
 #clue {
   align-content: center;
-  min-height: 66px;
+  min-height: 68px;
   margin: 0;
   padding: 6px 14px;
   border-radius: var(--radius);
@@ -125,4 +132,10 @@ h1 .flipped { transform: scaleX(-1); }
 
 @media (max-width: 380px) {
   #clue { font-size: 15px; }
+
+  /* Too narrow to centre the message without touching the arrow beside it */
+  #game:has(#next-word:enabled) > #message {
+    justify-self: start;
+    width: calc(100% - 70px);
+  }
 }

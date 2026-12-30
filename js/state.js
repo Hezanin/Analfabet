@@ -39,8 +39,16 @@ export const progress = () => state.progress[state.current];
 
 export const firstLetterSquare = () => [...puzzle().squares].findIndex(isLetter);
 
+export const isEmpty = square => !progress().letters[square];
+
 export const isFull = () =>
   [...puzzle().squares].every((char, square) => !isLetter(char) || progress().letters[square]);
+
+/* Words with at least one empty square, all the rows first and then the columns */
+export const unfinishedWords = () =>
+  puzzle().words
+    .filter(word => word.squares.some(isEmpty))
+    .sort((one, other) => one.direction - other.direction);
 
 /* Squares that have a letter typed in them */
 export const typedSquares = () => [...progress().letters.keys()].filter(square => progress().letters[square]);

@@ -1,4 +1,5 @@
-/* The buttons under the grid, their pop-up menus and the on-screen keyboard. */
+/* The buttons under the grid, their pop-up menus, the on-screen keyboard and the
+   arrow to the next word. */
 
 /* Toolbar */
 
@@ -125,4 +126,57 @@
 #keyboard button:active {
   background: var(--word);
   color: var(--word-ink);
+}
+
+
+/* The arrow that goes to the next unfinished row or column. It is a key above the
+   on-screen keyboard, at the right end of the message line. */
+
+#next-word {
+  grid-row: 3;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  height: 40px;
+  margin-right: max(0px, 50% - 280px);
+  padding: 0;
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--panel-ink);
+}
+
+#game > #next-word { width: 60px; }
+
+#next-word::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border: solid;
+  border-width: 3px 3px 0 0;
+  transform: translateX(-25%) rotate(45deg);
+}
+
+/* Nothing left to fill in: leave the whole line to the message */
+#next-word:disabled { visibility: hidden; }
+
+/* Without the on-screen keyboard it is a plain arrow at the end of the clue */
+@media (min-width: 680px) and (pointer: fine) {
+  #clue { padding-inline: 52px; }
+
+  #game > #next-word {
+    grid-row: 1;
+    width: 48px;
+    height: 100%;
+    background: none;
+    color: var(--arrow, var(--word-ink));
+    box-shadow: none;
+  }
+
+  #game > #next-word:hover:not(:disabled) { background: #0000001a; }
+
+  #next-word:disabled {
+    visibility: visible;
+    opacity: .3;
+    cursor: default;
+  }
 }

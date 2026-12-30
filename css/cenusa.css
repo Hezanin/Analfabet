@@ -38,6 +38,7 @@
   #open-picker,
   #toolbar > button,
   #keyboard button,
+  #next-word,
   .dialog-buttons button {
     border-radius: var(--radius);
     background: linear-gradient(#232327, #141416);
@@ -80,6 +81,8 @@
     font-size: 20px;
     font-weight: 500;
   }
+
+  #next-word { --arrow: #ffb066; }
 
   #message {
     color: #f0786b;

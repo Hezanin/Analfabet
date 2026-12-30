@@ -22,6 +22,7 @@
   #open-picker,
   #toolbar > button,
   #keyboard button,
+  #next-word,
   .dialog-buttons button {
     border-radius: var(--radius);
     background: var(--iron);
@@ -60,7 +61,7 @@
 
   #clue {
     position: relative;
-    padding-inline: 46px;
+    padding-inline: 52px;
     background: radial-gradient(120% 140% at 50% 40%, #e6cf9b 40%, #b98f55);
     color: #33200c;
     font-weight: 700;
@@ -80,6 +81,9 @@
     -webkit-text-stroke: 1px #5b3205;
     transform: translateY(-50%);
   }
+
+
+  #next-word { --arrow: #7a2a12; }
 
 
   /* Letter squares are slots in a bag */

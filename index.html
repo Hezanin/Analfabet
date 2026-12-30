@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Analfabet</title>
-  <meta name="claude:search" content="Analfabet is a crossword game in Romanian: 32 medium puzzles, each in its own shape, such as a heart, a cat, a boot, a rabbit and a bell, with no timer. Some answers are regional words (regionalisme) from Moldova, Ardeal, Banat, Oltenia, Maramureș and other parts of Romania. Three levels: easy adds the first letter to each clue, hard has trickier clues. A clue shows only for the row or column the player clicks. The player types letters, checks the grid as often as they like (right letters turn green, wrong ones red, until the next click on the grid), reveals a letter or a word, and picks another puzzle. Eight color themes: a vermilion page with white squares, a dark code-editor look, three candy looks with glossy round squares in night purple, dusty pink and deep teal, a dark fantasy look with iron, gold and parchment, an ash and embers look with knights and rising sparks, and a daylight look with pixel blocks and animals. Black squares have eyes that follow the cursor. Also: rebus, careu, cuvinte încrucișate, integramă.">
+  <meta name="claude:search" content="Analfabet is a crossword game in Romanian: 32 medium puzzles, each in its own shape, such as a heart, a cat, a boot, a rabbit and a bell, with no timer. Some answers are regional words (regionalisme) from Moldova, Ardeal, Banat, Oltenia, Maramureș and other parts of Romania. Three levels: easy adds the first letter to each clue, hard has trickier clues. A clue shows only for the row or column the player clicks. The player types letters, checks the grid as often as they like (right letters turn green, wrong ones red, until the next click on the grid), reveals a letter or a word, jumps to the next unfinished row or column with an arrow button, and picks another puzzle. Eight color themes: a vermilion page with white squares, a dark code-editor look, three candy looks with glossy round squares in night purple, dusty pink and deep teal, a dark fantasy look with iron, gold and parchment, an ash and embers look with knights and rising sparks, and a daylight look with pixel blocks and animals. Black squares have eyes that follow the cursor. Also: rebus, careu, cuvinte încrucișate, integramă.">
 
   <!-- Apply the saved theme before the page is painted, so it never flashes in the wrong colors. -->
   <script>
@@ -42,6 +42,7 @@
       <p id="clue" aria-live="polite"></p>
       <div id="grid"></div>
       <p id="message" role="status"></p>
+      <button id="next-word" title="Următorul necompletat" aria-label="Următorul rând sau următoarea coloană necompletată"></button>
       <div id="keyboard" aria-label="Tastatură"></div>
 
       <div id="toolbar">
