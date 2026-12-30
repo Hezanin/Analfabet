@@ -11,15 +11,15 @@ function showPicker() {
   byId('picker').showModal();
 }
 
+/* The card's color shows the status. Screen readers get it in words. */
 function pickerButton(puzzle, index) {
   const [status, label] = statusOf(state.progress[index]);
   const current = index === state.current ? 'current' : '';
 
   return `
-    <button class="${status} ${current}" data-index="${index}">
+    <button class="${status} ${current}" data-index="${index}" aria-label="${puzzle.name}, ${label}">
       ${shapeSvg(puzzle)}
       <span>${puzzle.name}</span>
-      <small>${label}</small>
     </button>`;
 }
 

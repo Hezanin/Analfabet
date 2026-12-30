@@ -32,10 +32,14 @@
   --eye: #fff;
   --pupil: #1b1316;
 
-  /* Puzzle list */
+  /* Puzzle cards: started and solved ones have their own colors */
   --shape: #f4503a;
-  --solved: #1b1316;
+  --started: #ffc84a;
+  --started-ink: #1b1316;
+  --started-shape: #c42e17;
+  --solved: #0a7a42;
   --solved-ink: #fff;
+  --solved-shape: #fff;
 
   /* Corners and fonts */
   --radius: 12px;
@@ -69,8 +73,12 @@
   --pupil: #111;
 
   --shape: #569cd6;
-  --solved: #16382f;
-  --solved-ink: #c9f2e6;
+  --started: #264f78;
+  --started-ink: #fff;
+  --started-shape: #9cdcfe;
+  --solved: #4ec9b0;
+  --solved-ink: #10241f;
+  --solved-shape: #10241f;
 
   --radius: 4px;
   --text-font: "JetBrains Mono", Consolas, Menlo, monospace;

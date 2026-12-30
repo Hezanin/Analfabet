@@ -51,8 +51,8 @@ dialog p { margin: 0 0 18px; }
 #puzzle-list button {
   display: grid;
   justify-items: center;
-  gap: 2px;
-  padding: 12px 4px 8px;
+  gap: 6px;
+  padding: 12px 4px 10px;
   border: 2px solid var(--panel-line);
   border-radius: var(--radius);
   font-weight: 700;
@@ -62,21 +62,20 @@ dialog p { margin: 0 0 18px; }
 #puzzle-list svg {
   height: 52px;
   max-width: 70px;
-  margin-bottom: 4px;
   fill: var(--shape);
 }
 
-#puzzle-list small {
-  font-size: 13px;
-  font-weight: 600;
-}
-
 #puzzle-list .started {
-  background: var(--word);
-  color: var(--word-ink);
+  --shape: var(--started-shape);
+
+  border-color: var(--started);
+  background: var(--started);
+  color: var(--started-ink);
 }
 
 #puzzle-list .solved {
+  --shape: var(--solved-shape);
+
   border-color: var(--solved);
   background: var(--solved);
   color: var(--solved-ink);
